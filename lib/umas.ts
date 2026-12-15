@@ -1,3 +1,5 @@
+import { connection } from 'next/server';
+
 // Datos en memoria (sin base de datos). Los votos se reinician al reiniciar el servidor.
 
 export type Uma = {
@@ -21,11 +23,14 @@ const umas: Uma[] = [
   { slug: 'haru-urara', dorsal: 8, nombre: 'Haru Urara', distancia: 'Sprint', estilo: 'Remontadora', frase: 'Nunca gana, pero nunca deja de sonreír.', votos: 0 },
 ];
 
+// connection() hace que se lea en cada petición: los votos cambian y no queremos HTML estático
 export async function getUmas() {
-  return umas;
+  await connection();
+  return [...umas].sort((a, b) => b.votos - a.votos || a.dorsal - b.dorsal);
 }
 
 export async function getUma(slug: string) {
+  await connection();
   return umas.find((uma) => uma.slug === slug);
 }
 
