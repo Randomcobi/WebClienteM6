@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Boton from '@/components/Boton';
+import Votar from '@/components/Votar';
 import { colorDistancia, getUma } from '@/lib/umas';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,7 +26,10 @@ export default async function UmaPage({ params }: Props) {
         <h1 className="mt-4 font-display text-4xl md:text-5xl">{uma.nombre}</h1>
         <p className="mt-6 max-w-md text-lg text-tinta-suave dark:text-niebla">{uma.frase}</p>
         <p className="mt-2 font-bold">Estilo: {uma.estilo}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-8">
+          <Votar slug={uma.slug} votosIniciales={uma.votos} />
+        </div>
+        <div className="mt-6">
           <Boton href="/umas" variante="secundario">
             Volver al ranking
           </Boton>
