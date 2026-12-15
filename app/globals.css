@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Modo oscuro manual: se activa con la clase .dark en <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Colores de la marca */
+  --color-rosa: #d63a73;
+  --color-rosa-oscuro: #b02a5c;
+  --color-rosa-claro: #f58fb2;
+  --color-cesped: #1f7a4d;
+  --color-cesped-claro: #6fd39f;
+  --color-oro: #f2b632;
+
+  /* Fondos y texto (claro / oscuro) */
+  --color-pista: #fbf6ec;
+  --color-papel: #ffffff;
+  --color-tinta: #1d1a26;
+  --color-tinta-suave: #57526a;
+  --color-noche: #15131d;
+  --color-noche-papel: #221f2e;
+  --color-niebla: #c9c4d8;
+
+  /* Tipografías (cargadas en app/layout.tsx con Google Fonts) */
+  --font-display: "Dela Gothic One", sans-serif;
+  --font-sans: "M PLUS Rounded 1c", ui-sans-serif, system-ui, sans-serif;
+
+  /* Espaciado con nombre: separación vertical de las secciones */
+  --spacing-seccion: 5rem;
+
+  /* Radio y sombra de las tarjetas */
+  --radius-card: 1.25rem;
+  --shadow-dorsal: 6px 6px 0 0 var(--color-tinta);
+
+  /* BONUS: animación de entrada registrada como utilidad → animate-entrada */
+  --animate-entrada: entrada 0.7s ease-out both;
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
