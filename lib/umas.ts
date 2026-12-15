@@ -12,7 +12,9 @@ export type Uma = {
   votos: number;
 };
 
-const umas: Uma[] = [
+// En globalThis para que la API y las páginas compartan el mismo array
+const g = globalThis as { umas?: Uma[] };
+const umas = (g.umas ??= [
   { slug: 'special-week', dorsal: 1, nombre: 'Special Week', distancia: 'Media', estilo: 'Remontadora', frase: 'Quiere ser la mejor uma de Japón por su madre.', votos: 0 },
   { slug: 'silence-suzuka', dorsal: 2, nombre: 'Silence Suzuka', distancia: 'Media', estilo: 'Escapista', frase: 'Corre delante para ver un paisaje que nadie más ve.', votos: 0 },
   { slug: 'tokai-teio', dorsal: 3, nombre: 'Tokai Teio', distancia: 'Media', estilo: 'Líder', frase: 'Sueña con ganar la Triple Corona invicta.', votos: 0 },
@@ -21,7 +23,7 @@ const umas: Uma[] = [
   { slug: 'gold-ship', dorsal: 6, nombre: 'Gold Ship', distancia: 'Larga', estilo: 'Remontadora', frase: 'Imprevisible dentro y fuera de la pista.', votos: 0 },
   { slug: 'rice-shower', dorsal: 7, nombre: 'Rice Shower', distancia: 'Larga', estilo: 'Perseguidora', frase: 'Tímida, pero imparable cuando se fija una meta.', votos: 0 },
   { slug: 'haru-urara', dorsal: 8, nombre: 'Haru Urara', distancia: 'Sprint', estilo: 'Remontadora', frase: 'Nunca gana, pero nunca deja de sonreír.', votos: 0 },
-];
+]);
 
 // connection() hace que se lea en cada petición: los votos cambian y no queremos HTML estático
 export async function getUmas() {
