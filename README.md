@@ -47,14 +47,18 @@ lib/umas.js                Datos en memoria y funciones getUmas, getUma y votarU
 
 ## Uso de IA
 
-<!-- Rellenar -->
+He usado Claude para ayudarme a diseñar la estructura y generar parte de los componentes que he utilizado.
 
 Ejemplos de prompts reales:
-- "<!-- Rellenar -->"
-  <!-- Rellenar -->
+- "Como debo de hacer la llamada a la API?"
+  La IA me recomendó leer directamente lib/umas.ts sin hacerle fetch a su propia API ya que es lo que recomienda Next, la api se consume en Votar.
+
+- "Porque no se ven los votos?"
+  La IA encontró un bug que no permitía ver los votos en la página ya que la API y las páginas tenían cada una su propia copia del array, impidiendo así mostrar los votos reales, la solución recomendada fue guardarlo en globalThis que hace que compartan los datos para todas.
 
 ## Autopsia
 
-1. <!-- Rellenar -->
+1. Nuevamente las fuentes se cargan desde Google Fonts. Si no cargan, font-display y font-sans usan la siguiente fuente de la lista sin avisar, así la página se sigue viendo bien.
 
-2. <!-- Rellenar -->
+
+2. Si alguien entra a /umas/*texto inexistente* la página llama a notFound() y sale la página 404 propia ("Esta uma se ha salido de la pista") en vez de un error. La API hace lo mismo y devuelve un 404 en JSON.
