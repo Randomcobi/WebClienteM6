@@ -13,17 +13,6 @@ npm run dev
 
 Después abre `http://localhost:3000`.
 
-## Rutas
-
-| Ruta | Tipo | Qué hace |
-|---|---|---|
-| `/` | Página | Home de la M5: hero, cómo se juega, umas destacadas y calendario G1 |
-| `/umas` | Página | Ranking de las ocho umas ordenadas por votos |
-| `/umas/[slug]` | Página dinámica | Ficha de una uma con botón de votar. Si no existe, `notFound()` |
-| `GET /api/umas` | API | Lista de umas (200) |
-| `POST /api/umas` | API | Suma un voto con `{ "slug": "..." }`: 201, 400 si el body es inválido, 404 si no existe |
-| `GET /api/umas/[slug]` | API | Una uma (200) o 404 |
-
 ## Estructura
 
 ```
@@ -44,6 +33,15 @@ components/                Header, BotonTema, Hero, Pasos, Carreras, TarjetaUma,
 lib/umas.ts                Datos en memoria y funciones getUmas, getUma y votarUma
 ```
 
+| Ruta | Tipo | Qué hace |
+|---|---|---|
+| `/` | Página | Home de la M5: hero, cómo se juega, umas destacadas y calendario G1 |
+| `/umas` | Página | Ranking de las ocho umas ordenadas por votos |
+| `/umas/[slug]` | Página dinámica | Ficha de una uma con botón de votar. Si no existe, `notFound()` |
+| `GET /api/umas` | API | Lista de umas (200) |
+| `POST /api/umas` | API | Suma un voto con `{ "slug": "..." }`: 201, 400 si el body es inválido, 404 si no existe |
+| `GET /api/umas/[slug]` | API | Una uma (200) o 404 |
+
 ## Decisiones
 
 - **Server Components por defecto**: todo es de servidor salvo tres archivos con `'use client'`:
@@ -58,19 +56,7 @@ lib/umas.ts                Datos en memoria y funciones getUmas, getUma y votarU
 
 ## Uso de IA
 
-<!-- Rellenar: modo elegido (a mano / con agente) -->
-
-### Instrucciones que le di
-
-<!-- Rellenar -->
-
-### Dónde se equivocó y cómo lo detecté
-
-<!-- Rellenar -->
-
-### Prompts reales
-
-<!-- Rellenar -->
+<!-- Rellenar: modo elegido, instrucciones que le diste, dónde se equivocó y cómo lo detectaste, y prompts reales -->
 
 ## Autopsia
 
