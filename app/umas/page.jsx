@@ -1,8 +1,7 @@
-import type { Metadata } from 'next';
 import TarjetaUma from '@/components/TarjetaUma';
 import { getUmas } from '@/lib/umas';
 
-export const metadata: Metadata = { title: 'Las umas · Tracen Academy' };
+export const metadata = { title: 'Las umas · Tracen Academy' };
 
 export default async function UmasPage() {
   const umas = await getUmas();

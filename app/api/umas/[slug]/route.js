@@ -1,7 +1,7 @@
 import { getUma } from '@/lib/umas';
 
 // GET /api/umas/:slug → una uma o 404
-export async function GET(_request: Request, { params }: RouteContext<'/api/umas/[slug]'>) {
+export async function GET(_request, { params }) {
   const { slug } = await params;
   const uma = await getUma(slug);
   if (!uma) {

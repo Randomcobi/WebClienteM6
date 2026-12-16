@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { base, variantes } from './Boton';
 
-export default function Votar({ slug, votosIniciales }: { slug: string; votosIniciales: number }) {
+export default function Votar({ slug, votosIniciales }) {
   const [votos, setVotos] = useState(votosIniciales);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');

@@ -2,7 +2,7 @@
 
 import { base, variantes } from '@/components/Boton';
 
-export default function Error({ error, reset }: { error: Error; reset: () => void }) {
+export default function Error({ error, reset }) {
   return (
     <section className="text-center">
       <h1 className="font-display text-3xl">Caída en la recta final</h1>

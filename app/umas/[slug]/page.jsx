@@ -1,18 +1,15 @@
-import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Boton from '@/components/Boton';
 import Votar from '@/components/Votar';
 import { colorDistancia, getUma } from '@/lib/umas';
 
-type Props = { params: Promise<{ slug: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }) {
   const { slug } = await params;
   const uma = await getUma(slug);
   return { title: uma ? `${uma.nombre} · Tracen Academy` : 'Uma no encontrada' };
 }
 
-export default async function UmaPage({ params }: Props) {
+export default async function UmaPage({ params }) {
   const { slug } = await params;
   const uma = await getUma(slug);
   if (!uma) notFound();

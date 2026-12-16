@@ -1,14 +1,13 @@
-import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import './globals.css';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'Tracen Academy · Umamusume Pretty Derby',
   description: 'App de fans de Umamusume: Pretty Derby hecha con Next.js 16 y Tailwind CSS v4.',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <head>

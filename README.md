@@ -1,6 +1,6 @@
 # Tracen Academy-Umamusume Next.js
 
-Misión M6, El jefe final. App de fans de **Umamusume: Pretty Derby** hecha con **Next.js 16** (App Router), React 19, TypeScript y **Tailwind CSS v4**. Parte de la landing de la M5 y le añade un ranking de umas, una ficha por uma con ruta dinámica y un mini-API propio para votar.
+Misión M6, El jefe final. App de fans de **Umamusume: Pretty Derby** hecha con **Next.js 16** (App Router), React 19, JavaScript y **Tailwind CSS v4**. Parte de la landing de la M5 y le añade un ranking de umas, una ficha por uma con ruta dinámica y un mini-API propio para votar.
 
 ## Cómo probarlo
 
@@ -17,20 +17,20 @@ Después abre `http://localhost:3000`.
 
 ```
 app/
-├── layout.tsx             Layout raíz: Header, Footer y fuentes
+├── layout.jsx             Layout raíz: Header, Footer y fuentes
 ├── globals.css            Tailwind v4 con @theme (el mismo de la M5)
-├── page.tsx               Home (/)
-├── not-found.tsx          Página 404
-├── error.tsx              Error boundary con botón de reintentar
+├── page.jsx               Home (/)
+├── not-found.jsx          Página 404
+├── error.jsx              Error boundary con botón de reintentar
 ├── umas/
-│   ├── layout.tsx         Layout anidado del ranking
-│   ├── page.tsx           Ranking ordenado por votos (/umas)
-│   └── [slug]/page.tsx    Ficha de cada uma con botón de votar, notFound() si no existe
+│   ├── layout.jsx         Layout anidado del ranking
+│   ├── page.jsx           Ranking ordenado por votos (/umas)
+│   └── [slug]/page.jsx    Ficha de cada uma con botón de votar, notFound() si no existe
 └── api/umas/
-    ├── route.ts           GET lista (200) y POST voto (201, 400, 404)
-    └── [slug]/route.ts    GET de una uma (200, 404)
+    ├── route.js           GET lista (200) y POST voto (201, 400, 404)
+    └── [slug]/route.js    GET de una uma (200, 404)
 components/                Header, BotonTema, Hero, Pasos, Carreras, TarjetaUma, Votar, Boton, Footer
-lib/umas.ts                Datos en memoria y funciones getUmas, getUma y votarUma
+lib/umas.js                Datos en memoria y funciones getUmas, getUma y votarUma
 ```
 
 ## Decisiones
@@ -38,8 +38,8 @@ lib/umas.ts                Datos en memoria y funciones getUmas, getUma y votarU
 - **Server Components por defecto**: todo es de servidor salvo tres archivos con `'use client'`:
   - `BotonTema`: usa estado y cambia la clase `dark` de `<html>`.
   - `Votar`: tiene estado y hace el `POST` a `/api/umas`.
-  - `error.tsx`: Next obliga a que sea de cliente para usar `reset()`.
-- **Datos en el servidor**: las páginas leen los datos de `lib/umas.ts` directamente, sin hacer fetch a su propia API. La API la consume la app desde el componente `Votar`.
+  - `error.jsx`: Next obliga a que sea de cliente para usar `reset()`.
+- **Datos en el servidor**: las páginas leen los datos de `lib/umas.js` directamente, sin hacer fetch a su propia API. La API la consume la app desde el componente `Votar`.
 - **Votos en memoria**: se guardan en `globalThis` para que la API y las páginas compartan los mismos datos. Se pierden al reiniciar el servidor.
 - **Render dinámico**: `connection()` hace que las páginas se generen en cada petición y muestren los votos actuales.
 - **`params` es una Promise** en Next 16, por eso se usa `const { slug } = await params`.

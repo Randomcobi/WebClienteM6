@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { colorDistancia, type Uma } from '@/lib/umas';
+import { colorDistancia } from '@/lib/umas';
 
-export default function TarjetaUma({ uma }: { uma: Uma }) {
+export default function TarjetaUma({ uma }) {
   return (
     <Link
       href={`/umas/${uma.slug}`}

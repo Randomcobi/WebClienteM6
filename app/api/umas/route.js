@@ -6,7 +6,7 @@ export async function GET() {
 }
 
 // POST /api/umas con { "slug": "..." } → suma un voto
-export async function POST(request: Request) {
+export async function POST(request) {
   const body = await request.json().catch(() => null);
   if (typeof body?.slug !== 'string') {
     return Response.json({ error: 'Falta "slug" en el body' }, { status: 400 });

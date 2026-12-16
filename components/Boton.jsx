@@ -9,13 +9,7 @@ export const variantes = {
   secundario: 'bg-papel text-tinta hover:bg-pista dark:bg-noche-papel dark:text-pista dark:hover:bg-noche',
 };
 
-type Props = {
-  href: string;
-  variante?: keyof typeof variantes;
-  children: React.ReactNode;
-};
-
-export default function Boton({ href, variante = 'primario', children }: Props) {
+export default function Boton({ href, variante = 'primario', children }) {
   return (
     <Link href={href} className={`${base} ${variantes[variante]}`}>
       {children}
